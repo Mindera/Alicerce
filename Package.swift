@@ -43,7 +43,7 @@ let package = Package(
         .library(name: "AlicerceView", targets: ["AlicerceView"])
     ],
     dependencies: [
-        .package(url: "https://github.com/realm/SwiftLint", from: "0.54.0")
+        .package(url: "https://github.com/realm/SwiftLint", from: "0.65.0")
     ],
     targets: [
         // single module target, mutually exclusive with *all* other targets (which define sub-modules)!
@@ -107,6 +107,6 @@ for target in package.targets {
 
     target.plugins = target.plugins ?? []
     target.plugins?.append(
-        .plugin(name: "SwiftLintPlugin", package: "SwiftLint")
+        .plugin(name: "SwiftLintBuildToolPlugin", package: "SwiftLint")
     )
 }

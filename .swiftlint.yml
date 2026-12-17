@@ -1,6 +1,7 @@
 excluded:
     - Carthage/
     - Pods/
+    - .build/
     - Tests/
     - Alicerce.playground/
 reporter: "xcode"
