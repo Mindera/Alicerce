@@ -11,9 +11,9 @@ on:
       - master
 
 env:
-  # https://github.com/actions/runner-images/blob/main/images/macos/macos-14-Readme.md#xcode
-  DEVELOPER_DIR: "/Applications/Xcode_15.2.app/Contents/Developer"
-  IOS_DESTINATION: "platform=iOS Simulator,name=iPhone 15 Pro,OS=latest"
+  # https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md#xcode
+  DEVELOPER_DIR: "/Applications/Xcode_16.4.app/Contents/Developer"
+  IOS_DESTINATION: "platform=iOS Simulator,name=iPhone 16 Pro,OS=latest"
 
 concurrency:
   # cancel in progress jobs only from PRs, as run_id is unique
@@ -23,7 +23,7 @@ concurrency:
 jobs:
   env-details:
     name: Environment details
-    runs-on: macos-14
+    runs-on: macos-15
     if: |
       github.event_name == 'push' ||
       !github.event.pull_request.head.repo.fork ||
@@ -42,7 +42,7 @@ jobs:
 
   build-test:
     name: Build and Test
-    runs-on: macos-14
+    runs-on: macos-15
     if: |
       github.event_name == 'push' ||
       !github.event.pull_request.head.repo.fork ||
@@ -140,7 +140,7 @@ jobs:
 
   swiftpm:
     name: SwiftPM Build
-    runs-on: macos-14
+    runs-on: macos-15
     if: |
       github.event_name == 'push' ||
       !github.event.pull_request.head.repo.fork ||
@@ -214,14 +214,14 @@ jobs:
 
   carthage:
     name: Carthage Verification
-    runs-on: macos-14
+    runs-on: macos-15
     if: |
       github.event_name == 'push' ||
       !github.event.pull_request.head.repo.fork ||
       (github.event.pull_request.head.repo.fork && contains(github.event.pull_request.labels.*.name, 'run ci'))
     env:
-      # Use Xcode 15.3 (latest) for Carthage to avoid iOS device/simulator version mismatches
-      DEVELOPER_DIR: "/Applications/Xcode_15.3.app/Contents/Developer"
+      # Use Xcode 16.4 for Carthage to avoid iOS device/simulator version mismatches
+      DEVELOPER_DIR: "/Applications/Xcode_16.4.app/Contents/Developer"
       DERIVED_DATA_PATH: /tmp/DerivedData
       LOG_PATH: carthage.log
     steps:
@@ -279,7 +279,7 @@ jobs:
 
   release-github:
     name: GitHub Release
-    runs-on: macos-14
+    runs-on: macos-15
     needs: [build-test, swiftpm, carthage]
     if: startsWith(github.ref, 'refs/tags/')
     steps:
