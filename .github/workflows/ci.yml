@@ -57,7 +57,7 @@ jobs:
       LOG_PATH: xcodebuild.log
     steps:
       - name: git checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 2
 
@@ -68,7 +68,7 @@ jobs:
             echo "HOMEBREW_CACHE_PATH=$HOMEBREW_CACHE_DIR" >> "$GITHUB_ENV"
 
       - name: cache Homebrew
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.HOMEBREW_CACHE_PATH }}
@@ -81,7 +81,7 @@ jobs:
             brew bundle install
 
       - name: cache SPM
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.SPM_CLONED_DEPENDENCIES_PATH }}
@@ -89,7 +89,7 @@ jobs:
           restore-keys: ${{ runner.os }}-spm-
 
       - name: cache DerivedData
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.DERIVED_DATA_PATH }}
@@ -122,7 +122,7 @@ jobs:
             "$RESULT_BUNDLE_PATH" >"$COBERTURA_REPORT_PATH"
 
       - name: codecov upload
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7
         with:
           plugins: xcode
           files: ${{ env.COBERTURA_REPORT_PATH }}
@@ -130,7 +130,7 @@ jobs:
 
       - name: Archive artifacts
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: artifacts
           path: |
@@ -153,7 +153,7 @@ jobs:
       LOG_PATH: spm-xcodebuild.log
     steps:
       - name: git checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: set Homebrew cache path
         run: |
@@ -162,7 +162,7 @@ jobs:
             echo "HOMEBREW_CACHE_PATH=$HOMEBREW_CACHE_DIR" >> "$GITHUB_ENV"
 
       - name: cache Homebrew
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.HOMEBREW_CACHE_PATH }}
@@ -175,7 +175,7 @@ jobs:
             brew bundle install
 
       - name: cache SPM
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.SPM_CLONED_DEPENDENCIES_PATH }}
@@ -183,7 +183,7 @@ jobs:
           restore-keys: ${{ runner.os }}-spm-
 
       - name: cache DerivedData
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.DERIVED_DATA_PATH }}
@@ -207,7 +207,7 @@ jobs:
 
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: spm-xcodebuild.log
           path: ${{ env.LOG_PATH }}
@@ -221,7 +221,7 @@ jobs:
       (github.event.pull_request.head.repo.fork && contains(github.event.pull_request.labels.*.name, 'run ci'))
     steps:
       - name: git checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: ruby versions
         run: |
@@ -230,7 +230,7 @@ jobs:
           bundler --version
 
       - name: cache gems
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: vendor/bundle
           key: ${{ runner.os }}-gem-${{ hashFiles('**/Gemfile.lock') }}
@@ -259,7 +259,7 @@ jobs:
       LOG_PATH: carthage.log
     steps:
       - name: git checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: set Homebrew cache path
         run: |
@@ -268,7 +268,7 @@ jobs:
             echo "HOMEBREW_CACHE_PATH=$HOMEBREW_CACHE_DIR" >> "$GITHUB_ENV"
 
       - name: cache Homebrew
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.HOMEBREW_CACHE_PATH }}
@@ -281,7 +281,7 @@ jobs:
             brew bundle install
 
       - name: cache DerivedData
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           save-always: true
           path: ${{ env.DERIVED_DATA_PATH }}
@@ -305,7 +305,7 @@ jobs:
 
       - name: Archive logs
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: carthage.log
           path: ${{ env.LOG_PATH }}
@@ -317,10 +317,10 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     steps:
       - name: git checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: create release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
@@ -336,7 +336,7 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/')
     steps:
       - name: git checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: ruby versions
         run: |
@@ -345,7 +345,7 @@ jobs:
           bundler --version
 
       - name: cache gems
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: vendor/bundle
           key: ${{ runner.os }}-gem-${{ hashFiles('**/Gemfile.lock') }}
