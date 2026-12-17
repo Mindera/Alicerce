@@ -176,7 +176,7 @@ public extension Persistence {
                 return cache.object(forKey: key.nsString) as Data?
             }
 
-            return performanceMetrics.measureMemoryRead { [unowned self] (stop: @escaping MemoryAccessStopClosure) in
+            return performanceMetrics.measureMemoryRead { (stop: @escaping MemoryAccessStopClosure) in
                 let cached = self.cache.object(forKey: key.nsString) as Data?
 
                 switch cached {
@@ -235,7 +235,7 @@ public extension Persistence {
             let writeOperation: DiskMemoryBlockOperation
 
             if let performanceMetrics = configuration.performanceMetrics {
-                writeOperation = performanceMetrics.measureDiskWrite { [unowned self] stop in
+                writeOperation = performanceMetrics.measureDiskWrite { stop in
                     self.makeWriteOperation(with: data, for: key, completion: completion, metricStop: stop)
                 }
             } else {
@@ -250,7 +250,7 @@ public extension Persistence {
         }
 
         private func removeDiskData(for key: Key, completion: @escaping WriteCompletionClosure) {
-            let removeOperation = DiskMemoryBlockOperation { [unowned self] in
+            let removeOperation = DiskMemoryBlockOperation {
                 let path = self.diskPath(for: key)
                 let fileURL = URL(fileURLWithPath: path)
 
@@ -338,7 +338,7 @@ public extension Persistence {
         private func makeReadClosure(for key: Key,
                                      completion: @escaping ReadCompletionClosure,
                                      metricStop: (DiskAccessStopClosure)? = nil) -> () -> Void {
-            return { [unowned self] in
+            return {
                 let path = self.diskPath(for: key)
 
                 let fileData = self.configuration.fileManager.contents(atPath: path)
@@ -353,7 +353,7 @@ public extension Persistence {
                                         for key: Key,
                                         completion: @escaping WriteCompletionClosure,
                                         metricStop: (DiskAccessStopClosure)? = nil) -> DiskMemoryBlockOperation {
-            return DiskMemoryBlockOperation { [unowned self] in
+            return DiskMemoryBlockOperation {
                 let path = self.diskPath(for: key)
                 let fileURL = URL(fileURLWithPath: path)
 
@@ -408,7 +408,7 @@ public extension Persistence {
         }
 
         private func makeEvictOperation() -> DiskMemoryBlockOperation {
-            return DiskMemoryBlockOperation { [unowned self] in
+            return DiskMemoryBlockOperation {
 
                 // Check if should run eviction
                 let usedDiskSize = self.usedDiskSize.value
@@ -458,7 +458,7 @@ public extension Persistence {
         }
 
         private func makeRemoveAllOperation(completion: @escaping WriteCompletionClosure) -> DiskMemoryBlockOperation {
-            return DiskMemoryBlockOperation { [unowned self] in
+            return DiskMemoryBlockOperation {
 
                 let configuration = self.configuration
 
@@ -501,7 +501,7 @@ extension Persistence.DiskMemoryPersistenceStack: NSCacheDelegate {
     }
 }
 
-private final class DiskMemoryBlockOperation: BlockOperation {
+private final class DiskMemoryBlockOperation: BlockOperation, @unchecked Sendable {
 
     required init(qos: QualityOfService = .default, block: @escaping () -> Swift.Void) {
         super.init()
