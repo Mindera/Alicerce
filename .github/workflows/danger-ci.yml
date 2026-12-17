@@ -12,8 +12,8 @@ jobs:
     name: Danger Swift
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
       - name: Danger
-        uses: 417-72KI/danger-swiftlint@v5.9
+        uses: 417-72KI/danger-swiftlint@36c90d1997a3a49db88a5c46b0c7646b5bf065b7 # v5.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
