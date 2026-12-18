@@ -96,8 +96,8 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.DERIVED_DATA_PATH }}
-          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
-          restore-keys: ${{ runner.os }}-DerivedData-
+          key: ${{ runner.os }}-DerivedData-test-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: ${{ runner.os }}-DerivedData-test-
 
       - name: unit tests
         run: |
@@ -160,7 +160,7 @@ jobs:
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.DERIVED_DATA_PATH }}
-          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
+          key: ${{ runner.os }}-DerivedData-test-${{ hashFiles('**/Package.resolved') }}
 
   swiftpm:
     name: SwiftPM Build
@@ -211,8 +211,8 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.DERIVED_DATA_PATH }}
-          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
-          restore-keys: ${{ runner.os }}-DerivedData-
+          key: ${{ runner.os }}-DerivedData-spm-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: ${{ runner.os }}-DerivedData-spm-
 
       - name: build
         run: |
@@ -236,26 +236,12 @@ jobs:
           name: spm-xcodebuild.log
           path: ${{ env.LOG_PATH }}
 
-      - name: save cache Homebrew
-        if: always() && steps.cache-4.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ${{ env.HOMEBREW_CACHE_PATH }}
-          key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
-
-      - name: save cache SPM
-        if: always() && steps.cache-5.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ${{ env.SPM_CLONED_DEPENDENCIES_PATH }}
-          key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
-
       - name: save cache DerivedData
         if: always() && steps.cache-6.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.DERIVED_DATA_PATH }}
-          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
+          key: ${{ runner.os }}-DerivedData-spm-${{ hashFiles('**/Package.resolved') }}
 
   carthage:
     name: Carthage Verification
@@ -297,8 +283,8 @@ jobs:
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.DERIVED_DATA_PATH }}
-          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
-          restore-keys: ${{ runner.os }}-DerivedData-
+          key: ${{ runner.os }}-DerivedData-carthage-${{ hashFiles('**/Package.resolved') }}
+          restore-keys: ${{ runner.os }}-DerivedData-carthage-
 
       - name: carthage build
         run: |
@@ -322,19 +308,12 @@ jobs:
           name: carthage.log
           path: ${{ env.LOG_PATH }}
 
-      - name: save cache Homebrew
-        if: always() && steps.cache-7.outputs.cache-hit != 'true'
-        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
-        with:
-          path: ${{ env.HOMEBREW_CACHE_PATH }}
-          key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
-
       - name: save cache DerivedData
         if: always() && steps.cache-8.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ${{ env.DERIVED_DATA_PATH }}
-          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
+          key: ${{ runner.os }}-DerivedData-carthage-${{ hashFiles('**/Package.resolved') }}
 
   release-github:
     name: GitHub Release
