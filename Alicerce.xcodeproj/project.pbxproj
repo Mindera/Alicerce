@@ -1803,7 +1803,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if [[ \"$(uname -m)\" == arm64 ]]; then\n    export PATH=\"/opt/homebrew/bin:$PATH\"\nfi\n\nif which swiftlint > /dev/null; then\n    echo \"Running SwiftLint '$(swiftlint --version)' from '$PWD'...\"\n    swiftlint\nelse\n    echo \"😱 Error: 'swiftlint' is not installed! Please install it via 'brew install swiftlint'!\" >&2\n    exit 1\nfi\n";
+			shellScript = "if [[ \"$(uname -m)\" == arm64 ]]; then\n    export PATH=\"/opt/homebrew/bin:$PATH\"\nfi\n\nif which swiftlint > /dev/null; then\n    echo \"Running SwiftLint '$(swiftlint --version)' from '$PWD'...\"\n    swiftlint\nelse\n    echo \"warning: SwiftLint is not installed, skipping linting. Please install it via 'brew install swiftlint'.\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
