@@ -66,9 +66,9 @@ public extension NSManagedObjectContext {
 
         guard saveParent, let parent = parent else { return }
 
-        var parentError: Error?
+        let parentResult = ParentSaveResult()
 
-        let parentSave = {
+        let parentSave: @Sendable () -> Void = {
             guard parent.hasChanges else { return }
 
             do {
@@ -78,7 +78,7 @@ public extension NSManagedObjectContext {
                                          "error: \(error)! Rolling back changes in parent...")
 
                 parent.rollback()
-                parentError = error
+                parentResult.error = error
             }
         }
 
@@ -86,10 +86,16 @@ public extension NSManagedObjectContext {
             ? parent.performAndWait(parentSave)
             : parent.perform(parentSave)
 
-        if let parentError = parentError {
+        if let parentError = parentResult.error {
             throw parentError
         }
     }
+}
+
+/// Holds the (optional) error of saving a parent context, so it can be set from a `@Sendable` closure. The error is
+/// only reliably available after `performAndWait`; with `perform` it is read without waiting (as before).
+private final class ParentSaveResult: @unchecked Sendable {
+    var error: Error?
 }
 
 // MARK: - Parent Coordinator & Store type
