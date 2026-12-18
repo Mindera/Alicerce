@@ -10,6 +10,9 @@ on:
     branches:
       - master
 
+permissions:
+  contents: read
+
 env:
   # https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md#xcode
   DEVELOPER_DIR: "/Applications/Xcode_16.4.app/Contents/Developer"
@@ -68,9 +71,9 @@ jobs:
             echo "HOMEBREW_CACHE_PATH=$HOMEBREW_CACHE_DIR" >> "$GITHUB_ENV"
 
       - name: cache Homebrew
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-1
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.HOMEBREW_CACHE_PATH }}
           key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
           restore-keys: ${{ runner.os }}-brew-
@@ -81,17 +84,17 @@ jobs:
             brew bundle install
 
       - name: cache SPM
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-2
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.SPM_CLONED_DEPENDENCIES_PATH }}
           key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
           restore-keys: ${{ runner.os }}-spm-
 
       - name: cache DerivedData
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-3
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.DERIVED_DATA_PATH }}
           key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
           restore-keys: ${{ runner.os }}-DerivedData-
@@ -138,6 +141,27 @@ jobs:
             ${{ env.COBERTURA_REPORT_PATH }}
             ${{ env.LOG_PATH }}
 
+      - name: save cache Homebrew
+        if: always() && steps.cache-1.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.HOMEBREW_CACHE_PATH }}
+          key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
+
+      - name: save cache SPM
+        if: always() && steps.cache-2.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.SPM_CLONED_DEPENDENCIES_PATH }}
+          key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
+
+      - name: save cache DerivedData
+        if: always() && steps.cache-3.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.DERIVED_DATA_PATH }}
+          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
+
   swiftpm:
     name: SwiftPM Build
     runs-on: macos-15
@@ -162,9 +186,9 @@ jobs:
             echo "HOMEBREW_CACHE_PATH=$HOMEBREW_CACHE_DIR" >> "$GITHUB_ENV"
 
       - name: cache Homebrew
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.HOMEBREW_CACHE_PATH }}
           key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
           restore-keys: ${{ runner.os }}-brew-
@@ -175,17 +199,17 @@ jobs:
             brew bundle install
 
       - name: cache SPM
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.SPM_CLONED_DEPENDENCIES_PATH }}
           key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
           restore-keys: ${{ runner.os }}-spm-
 
       - name: cache DerivedData
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-6
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.DERIVED_DATA_PATH }}
           key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
           restore-keys: ${{ runner.os }}-DerivedData-
@@ -212,6 +236,27 @@ jobs:
           name: spm-xcodebuild.log
           path: ${{ env.LOG_PATH }}
 
+      - name: save cache Homebrew
+        if: always() && steps.cache-4.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.HOMEBREW_CACHE_PATH }}
+          key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
+
+      - name: save cache SPM
+        if: always() && steps.cache-5.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.SPM_CLONED_DEPENDENCIES_PATH }}
+          key: ${{ runner.os }}-spm-${{ hashFiles('**/Package.resolved') }}
+
+      - name: save cache DerivedData
+        if: always() && steps.cache-6.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.DERIVED_DATA_PATH }}
+          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
+
   carthage:
     name: Carthage Verification
     runs-on: macos-15
@@ -235,9 +280,9 @@ jobs:
             echo "HOMEBREW_CACHE_PATH=$HOMEBREW_CACHE_DIR" >> "$GITHUB_ENV"
 
       - name: cache Homebrew
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-7
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.HOMEBREW_CACHE_PATH }}
           key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
           restore-keys: ${{ runner.os }}-brew-
@@ -248,9 +293,9 @@ jobs:
             brew bundle install
 
       - name: cache DerivedData
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        id: cache-8
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
-          save-always: true
           path: ${{ env.DERIVED_DATA_PATH }}
           key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
           restore-keys: ${{ runner.os }}-DerivedData-
@@ -277,21 +322,33 @@ jobs:
           name: carthage.log
           path: ${{ env.LOG_PATH }}
 
+      - name: save cache Homebrew
+        if: always() && steps.cache-7.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.HOMEBREW_CACHE_PATH }}
+          key: ${{ runner.os }}-brew-${{ hashFiles('**/Brewfile.lock.json') }}
+
+      - name: save cache DerivedData
+        if: always() && steps.cache-8.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ${{ env.DERIVED_DATA_PATH }}
+          key: ${{ runner.os }}-DerivedData-${{ hashFiles('**/Package.resolved') }}
+
   release-github:
     name: GitHub Release
-    runs-on: macos-15
+    runs-on: ubuntu-24.04
     needs: [build-test, swiftpm, carthage]
     if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write # create the release
     steps:
-      - name: git checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
       - name: create release
-        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          body: |
-            # Changes
-
-            - <!-- Insert changes here -->
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$GITHUB_REF_NAME" \
+            --generate-notes
