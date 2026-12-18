@@ -44,16 +44,17 @@ jobs:
       - name: git checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
+      # the Xcode project runs SwiftLint in a build phase, which fails if it is not installed.
+      # Install it before CodeQL init: afterwards steps run under Rosetta, where Homebrew refuses to install.
+      - name: install SwiftLint
+        if: matrix.language == 'swift'
+        run: brew install swiftlint
+
       - name: initialize CodeQL
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.build-mode }}
-
-      # the Xcode project runs SwiftLint in a build phase, which fails if it is not installed
-      - name: install SwiftLint
-        if: matrix.language == 'swift'
-        run: brew install swiftlint
 
       - name: build
         if: matrix.language == 'swift'
