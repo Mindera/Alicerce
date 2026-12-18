@@ -1,0 +1,24 @@
+name: SwiftLint
+
+on:
+  pull_request:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  swiftlint:
+    name: SwiftLint
+    runs-on: ubuntu-24.04
+    container:
+      # SwiftLint's official image, keep the version in sync with Package.swift / Package.resolved
+      image: ghcr.io/realm/swiftlint:0.65.1@sha256:f47e083201e47a136cda5ae847595bfe00226c444ca226fa74fa5dc648a9b057
+    steps:
+      - name: git checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      # emits inline annotations on the PR diff
+      - name: swiftlint
+        run: swiftlint lint --reporter github-actions-logging
