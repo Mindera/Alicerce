@@ -11,7 +11,6 @@
 ![platforms](https://img.shields.io/badge/platforms-iOS-lightgrey.svg)
 [![Swift 5.9](https://img.shields.io/badge/Swift-5.9-orange.svg?style=flat)](https://developer.apple.com/swift/)
 [![Carthage](https://img.shields.io/badge/Carthage-compatible-4BC51D.svg?style=flat)](https://github.com/Carthage/Carthage)
-[![CocoaPods](https://img.shields.io/cocoapods/v/Alicerce.svg)](https://cocoapods.org/)
 [![SwiftPM](https://img.shields.io/badge/SwiftPM-compatible-orange.svg)](#swift-package-manager)
 [![CI](https://github.com/Mindera/Alicerce/actions/workflows/ci.yml/badge.svg)](https://github.com/Mindera/Alicerce/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/Mindera/Alicerce/branch/master/graph/badge.svg)](https://codecov.io/gh/Mindera/Alicerce)
@@ -134,13 +133,7 @@ TODO
 - Xcode 9
 - Swift 4.0
 
-### CocoaPods
-
-If you use [CocoaPods][] to manage your dependencies, simply add Alicerce to your `Podfile`:
-
-```ruby
-pod 'Alicerce', '~> 0.18.0'
-```
+> **Note:** CocoaPods is no longer supported. New releases are not published to the CocoaPods trunk; existing versions remain available. Use Swift Package Manager or Carthage.
 
 ### Carthage
 
@@ -205,7 +198,6 @@ With ❤️ from [Mindera](https://www.mindera.com) 🤓
 [View]: https://github.com/Mindera/Alicerce/tree/master/Sources/View
 
 [Carthage]: https://github.com/Carthage/Carthage/#readme
-[CocoaPods]: https://cocoapods.org/
 [submodule]: https://git-scm.com/docs/git-submodule
 
 [LICENSE]: ./LICENSE
